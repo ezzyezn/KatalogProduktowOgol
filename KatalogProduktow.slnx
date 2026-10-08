@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="KatalogProduktow/KatalogProduktow.csproj" />
+  <Project Path="Katalog_produktow/Katalog_produktow/Katalog_produktow.csproj" />
+  <Project Path="WpfKatalog/WpfKatalog.csproj" />
+  <Project Path="Zawadzi/TestProject1/TestProject1.csproj" />
+  <Project Path="Zawadzi/Zawadzi/Zawadzi.csproj" />
+</Solution>
