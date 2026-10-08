@@ -18,7 +18,9 @@ public partial class MainPage : ContentPage
         new Produkt{nazwa = "Bricks", cena = 25.0, kategoria = "Building", ilosc = 200}
     };
         BindingContext = this;
-    
+        ProductsCollection.ItemsSource = products;
+
+
     }
     private void OnClicked(object? sender, EventArgs e)
     {

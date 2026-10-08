@@ -32,6 +32,32 @@
                 BackgroundColor="Salmon"
                 Clicked="OnClicked"
                 />
+
+            <CollectionView 
+            x:Name="ProductsCollection">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid
+                                ColumnDefinitions="2*, *, *, *"
+                                Padding="10">
+                            <Label
+                                    Text="{Binding nazwa}"
+                                    Grid.Column="0"/>
+                            <Label
+                                    Text="{Binding cena}"
+                                    Grid.Column="1"/>
+                            <Label
+                                    Text="{Binding kategoria}"
+                                    Grid.Column="2"/>
+                            <Label
+                                    Text="{Binding ilosc}"
+                                    Grid.Column="3"/>
+
+
+                        </Grid>
+                    </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
         </VerticalStackLayout>
     </ScrollView>
 
