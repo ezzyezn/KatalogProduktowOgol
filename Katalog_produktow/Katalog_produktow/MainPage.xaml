@@ -10,7 +10,6 @@
             BackgroundColor="Crimson">
             <Label 
                x:Name="Label"
-               BackgroundColor="Crimson"
                Text="Wyszukiwanie"
                Style="{StaticResource Headline}"
                Padding="50"
@@ -20,21 +19,38 @@
                 
                />
             <Entry
-                x:Name="Entry"
-                Text=""
+                x:Name="nazwaEntry"
+                Placeholder="Nazwa produktu"
                 Background="AntiqueWhite"
                 WidthRequest="300"
                 />
+            <Entry
+                x:Name="cenaEntry"
+                Placeholder="Cena produktu"
+                Background="AntiqueWhite"
+                WidthRequest="300"
+                Keyboard="Numeric"
+                />
+            <Picker
+                x:Name="kategoriePicker"
+                Background="AntiqueWhite"
+                WidthRequest="300"
+                >
+                <Picker.Items>
+                    <x:String>Food</x:String>
+                    <x:String>Tech</x:String>
+                    <x:String>Building</x:String>
+                </Picker.Items>
+            </Picker>
             <Button
-                x:Name="Random"
-                Text="Wyszukaj"
+                x:Name="DodowaniaProduktow"
+                Text="Dodaj produkt"
                 WidthRequest="200"
                 BackgroundColor="Salmon"
                 Clicked="OnClicked"
                 />
-
             <CollectionView 
-            x:Name="ProductsCollection">
+            x:Name="ProductsCollection" ItemsSource="Binding Produkty" SelectionMode="Single">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid
@@ -52,12 +68,17 @@
                             <Label
                                     Text="{Binding ilosc}"
                                     Grid.Column="3"/>
-
-
                         </Grid>
                     </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Button
+                   x:Name="OdejmowanieProduktow"
+                   Text="Usuń produkt"
+                   WidthRequest="200"
+                   BackgroundColor="Salmon"
+                   Clicked="DeleteProduct"
+                            />
         </VerticalStackLayout>
     </ScrollView>
 
