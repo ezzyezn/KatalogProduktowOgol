@@ -32,7 +32,7 @@ public partial class MainPage : ContentPage
 
         string Nazwa = nazwaEntry.Text;
         double Cena = Convert.ToDouble(cenaEntry.Text);
-        string Kategoria = kategoriePicker.SelectedItem.ToString();
+        string? Kategoria = kategoriePicker.SelectedItem.ToString();
 
         Produkt nowyProdukt = new Produkt
         {

@@ -2,10 +2,10 @@
 
 List<Produkt> produkty = new List<Produkt>()
             {
-                new Produkt{nazwa="Wibrator", cena=100.0, kategoria="Kategoria1", ilosc=10},
-                new Produkt{nazwa="Kondony", cena=20.0, kategoria="Kategoria2", ilosc=50},
-                new Produkt{nazwa="Lubrykant", cena=30.0, kategoria="Kategoria3", ilosc=30},
-                new Produkt{nazwa="Bransoletka", cena=50.0, kategoria="Kategoria3", ilosc=5}
+                new Produkt{nazwa="Produkt1", cena=100.0, kategoria="Kategoria1", ilosc=10},
+                new Produkt{nazwa="Produkt2", cena=20.0, kategoria="Kategoria2", ilosc=50},
+                new Produkt{nazwa="Produkt3", cena=30.0, kategoria="Kategoria3", ilosc=30},
+                new Produkt{nazwa="Produkt4", cena=50.0, kategoria="Kategoria3", ilosc=5}
             };
 
 var slownikKategorii = new Dictionary<string, List<Produkt>>(); 

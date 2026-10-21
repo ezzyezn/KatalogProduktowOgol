@@ -14,9 +14,20 @@ namespace KatalogProduktow
 
         public int ilosc { get; set; }
 
-        public double wartosc_magazynowa
+        public virtual double wartosc_magazynowa
         {
             get { return cena * ilosc; }
+        }
+
+    public override string ToString()
+        {
+            return $"Nazwa: {nazwa}, Cena {cena}, Kategoria: {kategoria}," +
+                $"Ilość: {ilosc}, Wartość magazynowa: {wartosc_magazynowa}";
+        }
+        public virtual string Opis()
+        {
+            return $"Nazwa: {nazwa}, Cena {cena}, Kategoria: {kategoria}," +
+                $"Ilość: {ilosc}, Wartość magazynowa: {wartosc_magazynowa}";
         }
     }
 }
