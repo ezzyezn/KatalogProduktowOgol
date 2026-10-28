@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\KatalogProduktow\KatalogProduktow.csproj" />
+    <ProjectReference Include="..\..\KatalogProduktow\KatalogProduktow.Core.csproj" />
   </ItemGroup>
 
 </Project>

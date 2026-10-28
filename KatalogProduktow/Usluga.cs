@@ -4,7 +4,7 @@ using System.Text;
 
 namespace KatalogProduktow
 {
-    internal class Usluga : Produkt
+    public class Usluga : Produkt
     {
         public override double wartosc_magazynowa => 0d;
 

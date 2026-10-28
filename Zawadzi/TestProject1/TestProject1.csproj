@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\KatalogProduktow\KatalogProduktow.csproj" />
-    <ProjectReference Include="..\Zawadzi\Zawadzi.csproj" />
+    <ProjectReference Include="..\..\KatalogProduktow\KatalogProduktow.Core.csproj" />
+    <ProjectReference Include="..\Zawadzi\KatalogProduktow.Console.csproj" />
   </ItemGroup>
 
   <ItemGroup>

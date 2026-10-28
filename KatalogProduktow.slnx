@@ -1,7 +1,7 @@
 <Solution>
-  <Project Path="KatalogProduktow/KatalogProduktow.csproj" />
-  <Project Path="Katalog_produktow/Katalog_produktow/Katalog_produktow.csproj" />
-  <Project Path="WpfKatalog/WpfKatalog.csproj" />
+  <Project Path="KatalogProduktow/KatalogProduktow.Core.csproj" />
+  <Project Path="Katalog_produktow/Katalog_produktow/KatalogProduktow.MAUI.csproj" />
+  <Project Path="WpfKatalog/KatalogProduktow.WPF.csproj" />
   <Project Path="Zawadzi/TestProject1/TestProject1.csproj" />
-  <Project Path="Zawadzi/Zawadzi/Zawadzi.csproj" />
+  <Project Path="Zawadzi/Zawadzi/KatalogProduktow.Console.csproj" />
 </Solution>
