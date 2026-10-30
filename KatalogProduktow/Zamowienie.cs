@@ -6,6 +6,7 @@ namespace KatalogProduktow.Core
 {
     public class Zamowienie
     {
-        //private readonly List<PozycjeZamowienie> pozycje = new List<PozycjaZamowienie>
+        private readonly List<PozycjaZamowienia> pozycje = new List<PozycjaZamowienia>();
+
     }
 }

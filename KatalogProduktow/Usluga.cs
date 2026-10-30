@@ -6,11 +6,11 @@ namespace KatalogProduktow
 {
     public class Usluga : Produkt
     {
-        public override double wartosc_magazynowa => 0d;
+        public override double Wartosc_magazynowa => 0d;
 
         public override string Opis()
         {
-            return $"{nazwa} (usługa), Cena: {cena:F2}";
+            return $"{Nazwa} (usługa), Cena: {Cena:F2}";
         }
     }
 }

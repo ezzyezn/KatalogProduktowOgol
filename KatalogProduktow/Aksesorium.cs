@@ -6,12 +6,12 @@ namespace KatalogProduktow
 {
     public class Aksesorium : Produkt
     {
-        public string? kolor { get; set; }
+        public string? Kolor { get; set; }
 
         public override string Opis()
         {
-            return $"Nazwa: {nazwa}, Cena {cena}, Kolor: {kolor}, Kategoria: {kategoria}," +
-                $"Ilość: {ilosc}, Wartość magazynowa: {wartosc_magazynowa}";
+            return $"Nazwa: {Nazwa}, Cena {Cena}, Kolor: {Kolor}, Kategoria: {Kategoria}," +
+                $"Ilość: {Ilosc}, Wartość magazynowa: {Wartosc_magazynowa}";
         }
     }
 }

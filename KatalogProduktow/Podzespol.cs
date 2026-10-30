@@ -6,15 +6,15 @@ namespace KatalogProduktow
 {
     public class Podzespol: Produkt
     {
-        public string? producent { get; set; }
+        public string? Producent { get; set; }
         public override string ToString()
         {
-            return $"Nazwa: {nazwa}, Cena: {cena}, Kategoria: {kategoria}, Ilość: {ilosc}, Wartość magazynu: {wartosc_magazynowa}, Producent: {producent}";
+            return $"Nazwa: {Nazwa}, Cena: {Cena}, Kategoria: {Kategoria}, Ilość: {Ilosc}, Wartość magazynu: {Wartosc_magazynowa}, Producent: {Producent}";
         }
         public override string Opis()
-        {
-            return $"Producent: {producent}, Nazwa: {nazwa}, Cena {cena}, Kategoria: {kategoria}," +
-                $"Ilość: {ilosc}, Wartość magazynowa: {wartosc_magazynowa}";
+        {   //zwraca to samo co i produkt, tylko ze dodaje jeszcze producenta
+            return $"Producent: {Producent}, Nazwa: {Nazwa}, Cena {Cena}, Kategoria: {Kategoria}," +
+                $"Ilość: {Ilosc}, Wartość magazynowa: {Wartosc_magazynowa}";
         }
 
     }

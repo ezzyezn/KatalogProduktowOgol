@@ -6,28 +6,28 @@ namespace KatalogProduktow
 {
     public class Produkt
     {
-        public string nazwa { get; set; }
+        public string Nazwa { get; set; }
 
-        public double cena { get; set; }
+        public double Cena { get; set; }
 
-        public string kategoria { get; set; }
+        public string Kategoria { get; set; }
 
-        public int ilosc { get; set; }
+        public int Ilosc { get; set; }
 
-        public virtual double wartosc_magazynowa
+        public virtual double Wartosc_magazynowa
         {
-            get { return cena * ilosc; }
+            get { return Cena * Ilosc; }
         }
 
     public override string ToString()
         {
-            return $"Nazwa: {nazwa}, Cena {cena}, Kategoria: {kategoria}," +
-                $"Ilość: {ilosc}, Wartość magazynowa: {wartosc_magazynowa}";
+            return $"Nazwa: {Nazwa}, Cena {Cena}, Kategoria: {Kategoria}," +
+                $"Ilość: {Ilosc}, Wartość magazynowa: {Wartosc_magazynowa}";
         }
         public virtual string Opis()
         {
-            return $"Nazwa: {nazwa}, Cena {cena}, Kategoria: {kategoria}," +
-                $"Ilość: {ilosc}, Wartość magazynowa: {wartosc_magazynowa}";
+            return $"Nazwa: {Nazwa}, Cena {Cena}, Kategoria: {Kategoria}," +
+                $"Ilość: {Ilosc}, Wartość magazynowa: {Wartosc_magazynowa}";
         }
     }
 }

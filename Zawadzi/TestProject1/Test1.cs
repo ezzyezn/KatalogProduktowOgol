@@ -14,10 +14,10 @@ using KatalogProduktow;
             {
                 Produkt p = new Produkt
                 {
-                    nazwa = $"Produkt{i}",
-                    cena = r.NextDouble() * 100,
-                    kategoria = $"Kategoria{i}",
-                    ilosc = r.Next(1, 20)
+                    Nazwa = $"Produkt{i}",
+                    Cena = r.NextDouble() * 100,
+                    Kategoria = $"Kategoria{i}",
+                    Ilosc = r.Next(1, 20)
                 };
                 produkty.Add(p);
             }
@@ -30,10 +30,10 @@ using KatalogProduktow;
 
             Produkt p = new Produkt
             {
-                nazwa = $"ProduktTestowy",
-                cena = r.NextDouble() * 100,
-                kategoria = $"Kategoria{r.Next(1, 3)}",
-                ilosc = r.Next(1, 20)
+                Nazwa = $"ProduktTestowy",
+                Cena = r.NextDouble() * 100,
+                Kategoria = $"Kategoria{r.Next(1, 3)}",
+                Ilosc = r.Next(1, 20)
             };
             return p;
         }
@@ -42,9 +42,9 @@ using KatalogProduktow;
         {
             //Arrage
             var produkt = TestowyProdukt();
-            double sprawdzWa = produkt.cena * produkt.ilosc;
+            double sprawdzWa = produkt.Cena * produkt.Ilosc;
             //Act
-            double wartoscMagazynu = produkt.wartosc_magazynowa;
+            double wartoscMagazynu = produkt.Wartosc_magazynowa;
             //Assert
             Assert.AreEqual(sprawdzWa, wartoscMagazynu, "Wartość magazynu powinna być równa Cena * Ilosc");
         }
@@ -66,7 +66,7 @@ using KatalogProduktow;
             //Arrage
             var produkty = ListProduktow();
             //Act
-            var liczbaProdWKategor = produkty.Where(p => p.kategoria == "Kategoria1").ToList();
+            var liczbaProdWKategor = produkty.Where(p => p.Kategoria == "Kategoria1").ToList();
             //Assert
             Assert.AreEqual(5, liczbaProdWKategor.Count , "Liczba prdoktow w kategorii 1 powinna byc 5");
         }

@@ -2,10 +2,10 @@
 
 List<Produkt> produkty = new List<Produkt>()
             {
-                new Produkt{nazwa="Produkt1", cena=100.0, kategoria="Kategoria1", ilosc=10},
-                new Produkt{nazwa="Produkt2", cena=20.0, kategoria="Kategoria2", ilosc=50},
-                new Produkt{nazwa="Produkt3", cena=30.0, kategoria="Kategoria3", ilosc=30},
-                new Produkt{nazwa="Produkt4", cena=50.0, kategoria="Kategoria3", ilosc=5}
+                new Produkt{Nazwa="Produkt1", Cena=100.0, Kategoria="Kategoria1", Ilosc=10},
+                new Produkt{Nazwa="Produkt2", Cena=20.0, Kategoria="Kategoria2", Ilosc=50},
+                new Produkt{Nazwa="Produkt3", Cena=30.0, Kategoria="Kategoria3", Ilosc=30},
+                new Produkt{Nazwa="Produkt4", Cena=50.0, Kategoria="Kategoria3", Ilosc=5}
             };
 
 var slownikKategorii = new Dictionary<string, List<Produkt>>();
@@ -48,10 +48,10 @@ var slownikKategorii = new Dictionary<string, List<Produkt>>();
 
 var produktyDziedziczone = new List<Produkt>
 {
-    new Produkt {nazwa = "Produkt1", cena = 100.0, kategoria = "Kategoria1", ilosc = 10},
-    new Podzespol {nazwa = "Podzespol1", cena = 25.0, kategoria = "Kategoria2", ilosc = 2, producent = "Producent1"},
-    new Aksesorium {nazwa = "Aksesorium1", cena = 15.0, kategoria = "Kategoria2", ilosc = 3, kolor = "Czerwony"},
-    new Usluga {nazwa = "Usluga1", cena = 20.0, kategoria = "Kategoria3", ilosc = 0}
+    new Produkt {Nazwa = "Produkt1", Cena = 100.0, Kategoria = "Kategoria1", Ilosc = 10},
+    new Podzespol {Nazwa = "Podzespol1", Cena = 25.0, Kategoria = "Kategoria2", Ilosc = 2, Producent = "Producent1"},
+    new Aksesorium {Nazwa = "Aksesorium1", Cena = 15.0, Kategoria = "Kategoria2", Ilosc = 3, Kolor = "Czerwony"},
+    new Usluga {Nazwa = "Usluga1", Cena = 20.0, Kategoria = "Kategoria3", Ilosc = 0}
 };
 
 foreach (var produkt in produktyDziedziczone)

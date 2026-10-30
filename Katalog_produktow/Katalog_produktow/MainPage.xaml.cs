@@ -13,10 +13,10 @@ public partial class MainPage : ContentPage
     {
         Produkty = new ObservableCollection<Produkt>
     {
-        new Produkt{nazwa = "Apple", cena = 05.0, kategoria = "Food", ilosc = 9},
-        new Produkt{nazwa = "Banana", cena = 10.0, kategoria = "Food", ilosc = 13},
-        new Produkt{nazwa = "Laptop", cena = 250.0, kategoria = "Tech", ilosc = 4},
-        new Produkt{nazwa = "Bricks", cena = 25.0, kategoria = "Building", ilosc = 200}
+        new Produkt{Nazwa = "Apple", Cena = 05.0, Kategoria = "Food", Ilosc = 9},
+        new Produkt{Nazwa = "Banana", Cena = 10.0, Kategoria = "Food", Ilosc = 13},
+        new Produkt{Nazwa = "Laptop", Cena = 250.0, Kategoria = "Tech", Ilosc = 4},
+        new Produkt{Nazwa = "Bricks", Cena = 25.0, Kategoria = "Building", Ilosc = 200}
     };
         InitializeComponent();
 
@@ -36,10 +36,10 @@ public partial class MainPage : ContentPage
 
         Produkt nowyProdukt = new Produkt
         {
-            nazwa = Nazwa,
-            cena = Cena,
-            kategoria = Kategoria,
-            ilosc = 0
+            Nazwa = Nazwa,
+            Cena = Cena,
+            Kategoria = Kategoria,
+            Ilosc = 0
         };
         Produkty.Add(nowyProdukt);
     }
