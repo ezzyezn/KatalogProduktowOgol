@@ -7,11 +7,11 @@ public partial class MainPage : ContentPage
 {
     Random rand = new Random();
 
-    public ObservableCollection<Produkt> Produkty { get; set; }
+    public ObservableCollection<Produkt> bazaProduktow { get; set; }
 
     public MainPage()
     {
-        Produkty = new ObservableCollection<Produkt>
+        bazaProduktow = new ObservableCollection<Produkt>
     {
         new Produkt{Nazwa = "Apple", Cena = 05.0, Kategoria = "Food", Ilosc = 9},
         new Produkt{Nazwa = "Banana", Cena = 10.0, Kategoria = "Food", Ilosc = 13},
@@ -21,7 +21,7 @@ public partial class MainPage : ContentPage
         InitializeComponent();
 
         BindingContext = this;
-        ProductsCollection.ItemsSource = Produkty; }
+        ProductsCollection.ItemsSource = bazaProduktow; }
     private void OnClicked(object? sender, EventArgs e)
     {
         //byte first_r = (byte)rand.Next(0, 255);
@@ -41,13 +41,13 @@ public partial class MainPage : ContentPage
             Kategoria = Kategoria,
             Ilosc = 0
         };
-        Produkty.Add(nowyProdukt);
+        bazaProduktow.Add(nowyProdukt);
     }
     private void DeleteProduct(object? sender, EventArgs e)
     {
         if (ProductsCollection.SelectedItem is Produkt wybranyProdukt)
         {
-            Produkty.Remove(wybranyProdukt);
+            bazaProduktow.Remove(wybranyProdukt);
         }
     }
 }
