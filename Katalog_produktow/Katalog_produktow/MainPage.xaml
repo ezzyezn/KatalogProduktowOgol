@@ -10,7 +10,7 @@
             BackgroundColor="NavajoWhite">
             
             <!--WYSZUKIWANIE-->
-            <Label 
+            <Label
                Text="Wyszukiwanie"
                Style="{StaticResource Headline}"
                TextColor="Black"
@@ -26,8 +26,14 @@
                 Text="Szukaj produkt"
                 WidthRequest="150"
                 BackgroundColor="Salmon"
-                Clicked="OnClicked"
+                
                 />
+            <Label
+               x:Name="iloscLabel"
+               Text=""
+               Style="{StaticResource Headline}"
+               TextColor="Black"
+               />
             <BoxView
                 HeightRequest="1"
                 BackgroundColor="DimGray"
@@ -68,7 +74,7 @@
                 Text="Dodaj produkt"
                 WidthRequest="200"
                 BackgroundColor="Salmon"
-                Clicked="OnClicked"
+                Clicked="AddProdukt"
                 />
             <CollectionView 
             x:Name="ProductsCollection" ItemsSource="Binding Produkty" SelectionMode="Single">

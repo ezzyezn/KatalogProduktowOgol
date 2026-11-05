@@ -7,11 +7,12 @@ public partial class MainPage : ContentPage
 {
     Random rand = new Random();
 
-    public ObservableCollection<Produkt> bazaProduktow { get; set; }
+    private readonly List<Produkt> bazaProduktow = new();
+    public ObservableCollection<Produkt> widoczneProdukty { get; set; } = new ObservableCollection<Produkt>();
 
     public MainPage()
     {
-        bazaProduktow = new ObservableCollection<Produkt>
+        bazaProduktow = new List<Produkt>
     {
         new Produkt{Nazwa = "Apple", Cena = 05.0, Kategoria = "Food", Ilosc = 9},
         new Produkt{Nazwa = "Banana", Cena = 10.0, Kategoria = "Food", Ilosc = 13},
@@ -21,8 +22,22 @@ public partial class MainPage : ContentPage
         InitializeComponent();
 
         BindingContext = this;
+        Odswiez();
         ProductsCollection.ItemsSource = bazaProduktow; }
-    private void OnClicked(object? sender, EventArgs e)
+
+    private void Odswiez()
+    {
+        widoczneProdukty.Clear();
+        string kryteria = wyszukEntry.Text ?? string.Empty;
+        List<Produkt> znalezioneProdukty = Produkt.Szukaj(bazaProduktow, kryteria);
+        foreach (var produkt in znalezioneProdukty)
+        {
+            widoczneProdukty.Add(produkt);
+        }
+        iloscLabel.Text = $"Ilość produktów: {widoczneProdukty.Count}";
+
+    }
+    private void AddProdukt(object? sender, EventArgs e)
     {
         //byte first_r = (byte)rand.Next(0, 255);
         //byte second_r = (byte)rand.Next(0, 255);
@@ -42,6 +57,7 @@ public partial class MainPage : ContentPage
             Ilosc = 0
         };
         bazaProduktow.Add(nowyProdukt);
+        Odswiez();
     }
     private void DeleteProduct(object? sender, EventArgs e)
     {
@@ -49,5 +65,6 @@ public partial class MainPage : ContentPage
         {
             bazaProduktow.Remove(wybranyProdukt);
         }
+        Odswiez();
     }
 }
