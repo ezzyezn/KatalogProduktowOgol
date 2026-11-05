@@ -23,7 +23,7 @@ public partial class MainPage : ContentPage
 
         BindingContext = this;
         Odswiez();
-        ProductsCollection.ItemsSource = bazaProduktow; }
+        ProductsCollection.ItemsSource = widoczneProdukty; }
 
     private void Odswiez()
     {
