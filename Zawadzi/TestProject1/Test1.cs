@@ -70,6 +70,38 @@ using KatalogProduktow;
             //Assert
             Assert.AreEqual(5, liczbaProdWKategor.Count , "Liczba prdoktow w kategorii 1 powinna byc 5");
         }
-    } // 1. Sprawdzamy czy są dokładnie 3 kategorie prodktow w liscie
-        // 2.Sprawdzamy czy w kategorii "Kategoria 1" jest dokładnie 5 produktow
-            // #najpierw funkcja
+        [TestMethod]
+
+        public void Status_Brak()
+    {
+        //Arrage
+        Produkt p = new Produkt { Ilosc = 0 };
+        //Assert
+        Assert.AreEqual("Brak", p.Status);
+    }
+    [TestMethod]
+
+    public void Status_OstaSzuki()
+    {
+        //Arrage
+        Produkt p = new Produkt { Ilosc = 4 };
+        //Assert
+        Assert.AreEqual("Ostatnie sztuki", p.Status);
+    }
+    [TestMethod]
+    public void Status_Dostep()
+    {
+        //Arrage
+        Produkt p = new Produkt { Ilosc = 6 };
+        //Assert
+        Assert.AreEqual("Dosępny", p.Status);
+    }
+    [TestMethod]
+    public void Status_Usluga()
+    {
+        //Arrage
+        Usluga u = new Usluga { Ilosc = 0 };
+        //Assert
+        Assert.AreEqual("Usługa", u.Status);
+    }
+}

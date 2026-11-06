@@ -19,6 +19,11 @@ namespace KatalogProduktow
             get { return Cena * Ilosc; }
         }
 
+        public virtual string Status =>
+            Ilosc == 0 ? "Brak" :
+            Ilosc < 5 ? "Ostatnie sztuki" :
+            "Dosępny";
+
     public override string ToString()
         {
             return $"Nazwa: {Nazwa}, Cena {Cena}, Kategoria: {Kategoria}," +
