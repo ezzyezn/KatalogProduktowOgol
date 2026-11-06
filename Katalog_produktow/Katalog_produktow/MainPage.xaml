@@ -112,6 +112,8 @@
                    BackgroundColor="Salmon"
                    Clicked="DeleteProduct"
                             />
+            <Button Text="Szczegóły" 
+                    Clicked="SzczegolyClicked" />
         </VerticalStackLayout>
     </ScrollView>
 

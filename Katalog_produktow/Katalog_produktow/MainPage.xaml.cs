@@ -71,4 +71,16 @@ public partial class MainPage : ContentPage
     {
         Odswiez();
     }
+    private async void SzczegolyClicked(object? sender, EventArgs e)
+    {
+        if (ProductsCollection.SelectedItem is Produkt wybrany)
+        {
+            //położ nową strone na stos i przekaż jej zaznaczony produkt
+            await Navigation.PushAsync(new SzczegolyPage(wybrany));
+        }
+        else
+        {
+            await DisplayAlertAsync("Brak wyboru", "Najpierw zaznacz produkt na liście.", "OK");
+        }
+    }
 }
