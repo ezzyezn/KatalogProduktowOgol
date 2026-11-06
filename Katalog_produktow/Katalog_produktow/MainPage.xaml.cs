@@ -76,6 +76,8 @@ public partial class MainPage : ContentPage
     {
         Odswiez();
     }
+
+    
     //private async void SzczegolyClicked(object? sender, EventArgs e)
     //{
     //    if (ProductsCollection.SelectedItem is Produkt wybrany)

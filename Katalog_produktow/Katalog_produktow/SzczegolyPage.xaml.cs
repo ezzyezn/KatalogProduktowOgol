@@ -23,7 +23,7 @@ public partial class SzczegolyPage : ContentPage, IQueryAttributable
     {
         //Stos stron, to jest takie cos, że storny się nakładają na siebie
         // Metoda która przenosi do poprzedniej strony TO PopAsync()
-        await Navigation.PopAsync();
+        await Shell.Current.GoToAsync("..");
         //Metoda która przenosi nas do strony ktorej my wybierzemy w metodzie TO PushAsync(page)
     }
 }
