@@ -67,4 +67,8 @@ public partial class MainPage : ContentPage
         }
         Odswiez();
     }
+    private void BSzukaj(object? sender, EventArgs e)
+    {
+        Odswiez();
+    }
 }

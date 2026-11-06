@@ -26,6 +26,7 @@
                 Text="Szukaj produkt"
                 WidthRequest="150"
                 BackgroundColor="Salmon"
+                Clicked="BSzukaj"
                 
                 />
             <Label
