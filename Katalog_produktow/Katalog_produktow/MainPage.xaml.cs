@@ -30,6 +30,11 @@ public partial class MainPage : ContentPage
         Odswiez();
         ProductsCollection.ItemsSource = widoczneProdukty; }
 
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        Odswiez();
+    }
     private void Odswiez()
     {
         widoczneProdukty.Clear();
@@ -77,7 +82,7 @@ public partial class MainPage : ContentPage
         Odswiez();
     }
 
-    
+
     //private async void SzczegolyClicked(object? sender, EventArgs e)
     //{
     //    if (ProductsCollection.SelectedItem is Produkt wybrany)
@@ -100,14 +105,12 @@ public partial class MainPage : ContentPage
     {
         if (ProductsCollection.SelectedItem is Produkt wybrany)
         {
-            await Shell.Current.GoToAsync(nameof(SzczegolyPage), new Dictionary<string, object>
+            var dane = new Dictionary<string, object>
             {
-                ["Produkt"] = wybrany
-            });
-        }
-        else
-        {
-            await DisplayAlertAsync("Brak wyboru", "Najpierw zaznacz produkt na liście.", "OK");
+                { "Produkt", wybrany },
+                {"BazwaProdukow", bazaProduktow }
+            };
+            await Shell.Current.GoToAsync(nameof(SzczegolyPage), dane);
         }
     }
 }
