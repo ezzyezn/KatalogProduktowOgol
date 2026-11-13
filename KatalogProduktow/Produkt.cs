@@ -1,23 +1,70 @@
 ﻿using KatalogProduktow.Core;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 
 namespace KatalogProduktow
 {
-    public class Produkt : IWyceniany //IComparable<Produkt>
+    public class Produkt : IWyceniany ,IComparable<Produkt>, INotifyPropertyChanged
     {
-        public string? Nazwa { get; set; }
+        public string nazwa;
+        public string? Nazwa{
+            get { return nazwa; }
+            set
+            {
+                if (nazwa != value){
+                    nazwa = value;
+                    //Zmiana(nameof(Nazwa));
+                }
+            }
+        }
 
-        public double Cena { get; set; }
+        private double cena;
+
+
+        public double Cena
+        {
+            get { return cena; }
+
+            set
+            {
+                if(cena != value)
+                {
+                    cena = value;
+                    //Zmiana(nameof(Cena));
+                }
+            }
+        }
 
         public string? Kategoria { get; set; }
 
-        public int Ilosc { get; set; }
+        public int ilosc;
+        public int Ilosc
+        {
+            get { return ilosc; }
+
+            set
+            {
+                if(ilosc != value)
+                {
+                    ilosc = value;
+                    //Zmiana(nameof(Ilosc));
+                }
+            }
+        }
 
         public virtual double Wartosc_magazynowa
         {
             get { return Cena * Ilosc; }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void Zmiana(string nazwaWlasciwosci)
+        {
+            PropertyChanged?.Invoke(this, new
+                PropertyChangedEventArgs(nazwaWlasciwosci));
         }
 
         public virtual string Status =>
@@ -51,6 +98,12 @@ namespace KatalogProduktow
             znalezioneProdukty = produkty.Where(p => p.Nazwa.Contains(nazwa, StringComparison.OrdinalIgnoreCase)).ToList();
             //zwracamy listę znalezionych produktów
             return znalezioneProdukty;
+        }
+        public int CompareTo(Produkt? other)
+        {
+            if (other == null) return 1;
+
+            return this.Cena.CompareTo(other.Cena);
         }
     }
 }

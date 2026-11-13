@@ -33,7 +33,7 @@ public partial class MainPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
-        Odswiez();
+        //Odswiez();
     }
     private void Odswiez()
     {
