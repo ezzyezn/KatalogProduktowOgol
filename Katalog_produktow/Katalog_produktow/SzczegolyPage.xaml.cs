@@ -6,6 +6,7 @@ public partial class SzczegolyPage : ContentPage, IQueryAttributable
 {
     // strona dostaje produkt z zewnątrz - to jest "przekazanie danych"
     private Produkt? produkt;
+    private List<Produkt> baza;
     public SzczegolyPage()
     {
         InitializeComponent();
@@ -15,8 +16,11 @@ public partial class SzczegolyPage : ContentPage, IQueryAttributable
     {
         if (query["Produkt"] is not Produkt produkt)
             return;
-        
         this.produkt = produkt;
+        if (query["BazaProduktow"] is not List<Produkt> baza)
+            return;
+
+        this.baza = baza;
         BindingContext = produkt;
         NazwaEntry.Text = produkt.Nazwa;
         CenaEntry.Text = produkt.Cena.ToString();
@@ -55,6 +59,20 @@ public partial class SzczegolyPage : ContentPage, IQueryAttributable
         produkt.Nazwa = NazwaEntry.Text;
         produkt.Cena = cena;
         produkt.Ilosc = ilosc;
+        await Shell.Current.GoToAsync("..");
+    }
+    private async void Usun_Clicked(object sender, EventArgs e)
+    {
+        bool answer = await DisplayAlertAsync("Potwierdzenie", "Czy na pewno chcesz usunąć produkt?", "Tak", "Nie");
+        if (!answer)
+        {
+            return;
+        }
+        if (produkt is not null && baza is not null)
+        {
+            baza.Remove(produkt);
+        }
+
         await Shell.Current.GoToAsync("..");
     }
 }

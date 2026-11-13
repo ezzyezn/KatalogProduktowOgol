@@ -1,16 +1,17 @@
-﻿using System;
+﻿using KatalogProduktow.Core;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace KatalogProduktow
 {
-    public class Produkt
+    public class Produkt : IWyceniany //IComparable<Produkt>
     {
-        public string Nazwa { get; set; }
+        public string? Nazwa { get; set; }
 
         public double Cena { get; set; }
 
-        public string Kategoria { get; set; }
+        public string? Kategoria { get; set; }
 
         public int Ilosc { get; set; }
 

@@ -3,7 +3,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Katalog_produktow.SzczegolyPage"
              Title="SzczegolyPage">
-    <VerticalStackLayout Padding="30" Spacing="15">
+    <VerticalStackLayout 
+        Padding="30"
+        Spacing="15"
+        BackgroundColor="NavajoWhite">
         
         <Label Text="Nazwa:"/>
         <Entry x:Name="NazwaEntry"/>
@@ -12,7 +15,31 @@
         <Label Text="Ilość:"/>
         <Entry x:Name="IloscEntry"/>
 
-        <Button Text="Zapisz" Clicked="Zapisz_Clicked"/>
-        <Button Text="Wróć do listy" Clicked="Wroc_Clicked" />
+        <Grid ColumnDefinitions="*,*">
+            <VerticalStackLayout 
+                Grid.Column="0"
+                HorizontalOptions="Start"
+                Spacing="10">
+                
+                <Button Text="Zapisz"
+                Clicked="Zapisz_Clicked"
+                BackgroundColor="Salmon"
+                WidthRequest="150"/>
+            
+        <Button Text="Wróć do listy" 
+                Clicked="Wroc_Clicked"
+                BackgroundColor="Salmon"
+                WidthRequest="150"/>
+                
+            </VerticalStackLayout>
+            
+            <Button Grid.Column="1"
+                Text="Usuń Produkt" 
+                Clicked="Usun_Clicked"
+                BackgroundColor="IndianRed"
+                WidthRequest="150"
+                VerticalOptions="Start"
+                HorizontalOptions="End"/>
+        </Grid>
     </VerticalStackLayout>
 </ContentPage>

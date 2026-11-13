@@ -103,12 +103,12 @@ public partial class MainPage : ContentPage
     //Będzie łatwiej przechodzic między stornami i nie robic 'new' strony samemu, i po prostu będzie łątwiej jak bedą sie pojawiać nowe storne to robisz trase i korzystarz z jej gdzie chcesz latwo i szybko.
     private async void SzczegolyShell_Clicked(object? sender, EventArgs e)
     {
-        if (ProductsCollection.SelectedItem is Produkt wybrany)
+        if (ProductsCollection.SelectedItem is Produkt wybranyProdukt)
         {
             var dane = new Dictionary<string, object>
             {
-                { "Produkt", wybrany },
-                {"BazwaProdukow", bazaProduktow }
+                { "Produkt", wybranyProdukt },
+                {"BazaProduktow", bazaProduktow }
             };
             await Shell.Current.GoToAsync(nameof(SzczegolyPage), dane);
         }
