@@ -8,6 +8,7 @@ namespace KatalogProduktow
     {
         public string? Kolor { get; set; }
 
+        public override string ToString() => Opis();
         public override string Opis()
         {
             return $"Nazwa: {Nazwa}, Cena {Cena}, Kolor: {Kolor}, Kategoria: {Kategoria}," +

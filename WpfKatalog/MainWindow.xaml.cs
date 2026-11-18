@@ -1,13 +1,9 @@
-﻿using System.Text;
+﻿using KatalogProduktow;
+using KatalogProduktow.Core;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace WpfKatalog
 {
@@ -19,6 +15,14 @@ namespace WpfKatalog
         public MainWindow()
         {
             InitializeComponent();
+            var produkty = new List<Produkt>
+            {
+                new Podzespol {Nazwa = "Chipsy Lays", Producent = "Lays", Cena = 7.99, Kategoria = "Produkty", Ilosc = 124},
+                new Aksesorium {Nazwa = "Bransoletka HaggyWaggy", Cena = 25, Kategoria = "Akcesoria", Ilosc = 50, Kolor = "Niebieski"},
+                new Usluga {Nazwa = "Niania dla dziecka", Cena = 400, Kategoria = "Usługi"}
+            };
+
+            ProduktyListBox.ItemsSource = produkty;
         }
     }
 }
