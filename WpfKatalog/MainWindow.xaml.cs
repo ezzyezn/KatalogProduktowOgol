@@ -23,6 +23,8 @@ namespace WpfKatalog
             };
 
             ProduktyListBox.ItemsSource = produkty;
+            LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
+            WartoscProduktowTextBlock.Text = produkty.Sum(p => p.Cena * p.Ilosc).ToString("F2") + "zł";
         }
     }
 }

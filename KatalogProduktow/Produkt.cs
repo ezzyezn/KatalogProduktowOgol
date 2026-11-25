@@ -59,6 +59,8 @@ namespace KatalogProduktow
             get { return Cena * Ilosc; }
         }
 
+        public string OpisProduktu => Opis();
+
         public event PropertyChangedEventHandler? PropertyChanged;
 
         protected void Zmiana(string nazwaWlasciwosci)
