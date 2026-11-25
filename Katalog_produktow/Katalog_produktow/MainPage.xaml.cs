@@ -26,9 +26,11 @@ public partial class MainPage : ContentPage
 
         InitializeComponent();
 
-        BindingContext = this;
         Odswiez();
-        ProductsCollection.ItemsSource = widoczneProdukty; }
+        BindingContext = this;
+
+        //nameSearchBar.Text = Preferences.Default.Get("ostatnieWyszukiwanie", string.Empty);
+    }
 
     protected override void OnAppearing()
     {

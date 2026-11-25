@@ -54,6 +54,23 @@ namespace KatalogProduktow
             }
         }
 
+        private bool dostepnosc;
+        public bool Dostepnosc
+        {
+            get
+            {
+                return dostepnosc;
+            }
+            set
+            {
+                if(dostepnosc != value)
+                {
+                    dostepnosc = value;
+                    Zmiana(nameof(Dostepnosc));
+                }
+            }
+        }
+
         public virtual double Wartosc_magazynowa
         {
             get { return Cena * Ilosc; }

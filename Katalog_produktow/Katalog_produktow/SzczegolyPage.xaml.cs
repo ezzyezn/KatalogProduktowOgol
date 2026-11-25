@@ -25,6 +25,7 @@ public partial class SzczegolyPage : ContentPage, IQueryAttributable
         NazwaEntry.Text = produkt.Nazwa;
         CenaEntry.Text = produkt.Cena.ToString();
         IloscEntry.Text = produkt.Ilosc.ToString();
+        DostepnoscSwitch.IsToggled = produkt.Dostepnosc;
 
     }
 
