@@ -26,5 +26,20 @@ namespace WpfKatalog
             LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
             WartoscProduktowTextBlock.Text = produkty.Sum(p => p.Cena * p.Ilosc).ToString("F2") + "zł";
         }
+
+        private void ProduktyListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            KolorPanel.Visibility = Visibility.Collapsed;
+            ProducentPanel.Visibility = Visibility.Collapsed;
+
+            if (ProduktyListBox.SelectedItem is Podzespol)
+            {
+                ProducentPanel.Visibility = Visibility.Visible;
+            }
+            else if (ProduktyListBox.SelectedItem is Aksesorium)
+            {
+                KolorPanel.Visibility = Visibility.Visible;
+            }
+        }
     }
 }

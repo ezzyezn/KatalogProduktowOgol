@@ -20,14 +20,15 @@
                    Text="Katalog Produktów" HorizontalAlignment="Center"
                     FontSize="24" Margin="0,0,0,20"/>
         <ListBox Grid.Row="1" Grid.Column="0"
-                 x:Name="ProduktyListBox">
+                 x:Name="ProduktyListBox" SelectionChanged="ProduktyListBox_SelectionChanged"  
+                 >
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{Binding Nazwa}" Width="220" FontWeight="Bold"/>
                         <TextBlock Text="{Binding Kategoria}" Width="120"/>
-                        <TextBlock Text="{Binding Cena, StringFormat={}{0:F2}zł}" Width="100"/>
+                        <TextBlock Text="{Binding Cena, StringFormat={}{0:F2} zł}" Width="100"/>
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>
