@@ -5,7 +5,7 @@ using System.Collections.ObjectModel;
 
 public partial class MainPage : ContentPage
 {
-    Random rand = new Random();
+    bool produktyWczytane = false;
 
     private readonly List<Produkt> bazaProduktow = new();
     public ObservableCollection<Produkt> widoczneProdukty { get; set; } = new ObservableCollection<Produkt>();
@@ -32,12 +32,19 @@ public partial class MainPage : ContentPage
         //nameSearchBar.Text = Preferences.Default.Get("ostatnieWyszukiwanie", string.Empty);
     }
 
-    protected override void OnAppearing()
+    protected async override void OnAppearing()
     {
-        base.OnAppearing();
-        //Odswiez();
+        base.OnAppearing();//najpierw ykonaj dziłania bazowe, a pozniej odswiez
+        Odswiez();
+        if (!produktyWczytane)
+        {
+            var produktyZPliku = await MagazynPlikowy.WczytajAsync();
+            bazaProduktow.AddRange(produktyZPliku);
+            produktyWczytane = true;
+        }
+        Odswiez();
     }
-    private void Odswiez()
+    private async void Odswiez()
     {
         widoczneProdukty.Clear();
         string kryteria = wyszukEntry.Text ?? string.Empty;
@@ -47,6 +54,11 @@ public partial class MainPage : ContentPage
             widoczneProdukty.Add(produkt);
         }
         iloscLabel.Text = $"Ilość produktów: {widoczneProdukty.Count}";
+
+        if (produktyWczytane)
+        {
+            await MagazynPlikowy.ZapiszAsync(bazaProduktow);
+        }
 
     }
     private void AddProdukt(object? sender, EventArgs e)
