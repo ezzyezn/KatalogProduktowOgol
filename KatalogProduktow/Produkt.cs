@@ -15,7 +15,7 @@ namespace KatalogProduktow
             {
                 if (nazwa != value){
                     nazwa = value;
-                    //Zmiana(nameof(Nazwa));
+                    Zmiana(nameof(Nazwa));
                 }
             }
         }
@@ -32,7 +32,9 @@ namespace KatalogProduktow
                 if(cena != value)
                 {
                     cena = value;
-                    //Zmiana(nameof(Cena));
+                    Zmiana(nameof(Cena));
+                    Zmiana(nameof(Wartosc_magazynowa));
+                    Zmiana(nameof(OpisProduktu));
                 }
             }
         }
@@ -49,7 +51,7 @@ namespace KatalogProduktow
                 if(ilosc != value)
                 {
                     ilosc = value;
-                    //Zmiana(nameof(Ilosc));
+                    Zmiana(nameof(Ilosc));
                 }
             }
         }

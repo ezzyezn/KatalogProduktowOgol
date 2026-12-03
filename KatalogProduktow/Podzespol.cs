@@ -6,7 +6,20 @@ namespace KatalogProduktow
 {
     public class Podzespol: Produkt
     {
-        public string? Producent { get; set; }
+        private string producent;
+        public string Producent
+        {
+            get { return producent; }
+            set
+            {
+                if (producent != value)
+                {
+                    producent = value;
+                    Zmiana(nameof(Producent));
+                    Zmiana(nameof(OpisProduktu));
+                }
+            }
+        }
         public override string ToString()
         {
             return $"Nazwa: {Nazwa}, Cena: {Cena}, Kategoria: {Kategoria}, Ilość: {Ilosc}, Wartość magazynu: {Wartosc_magazynowa}, Producent: {Producent}";
