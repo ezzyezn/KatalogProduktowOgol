@@ -8,7 +8,7 @@ namespace KatalogProduktow
 {
     public class Produkt : IWyceniany ,IComparable<Produkt>, INotifyPropertyChanged
     {
-        public string nazwa;
+        private string nazwa;
         public string? Nazwa{
             get { return nazwa; }
             set
@@ -29,7 +29,12 @@ namespace KatalogProduktow
 
             set
             {
-                if(cena != value)
+                if (value < 0)
+                {
+                    throw new ArgumentException("Cena nie może być ujemna.");
+                }
+
+                if (cena != value)
                 {
                     cena = value;
                     Zmiana(nameof(Cena));
@@ -39,7 +44,20 @@ namespace KatalogProduktow
             }
         }
 
-        public string? Kategoria { get; set; }
+        private string? kategoria;
+
+        public string? Kategoria
+        {
+            get { return kategoria; }
+            set
+            {
+                if (kategoria != value)
+                {
+                    kategoria = value;
+                    Zmiana(nameof(Kategoria));
+                }
+            }
+        }
 
         public int ilosc;
         public virtual int Ilosc
@@ -48,7 +66,12 @@ namespace KatalogProduktow
 
             set
             {
-                if(ilosc != value)
+                if (value < 0)
+                {
+                    throw new ArgumentException("Ilość nie może być ujemna.");
+                }
+
+                if (ilosc != value)
                 {
                     ilosc = value;
                     Zmiana(nameof(Ilosc));
@@ -87,6 +110,29 @@ namespace KatalogProduktow
             PropertyChanged?.Invoke(this, new
                 PropertyChangedEventArgs(nazwaWlasciwosci));
         }
+        public static void SprawdzWartosc(Produkt p)
+        {
+            if (p.Wartosc_magazynowa == p.Cena * p.Ilosc)
+            {
+                Console.WriteLine("Wartość magazynu jest poprawna.");
+            }
+            else
+            {
+                Console.WriteLine("Wartość magazynu jest niepoprawna.");
+            }
+        }
+
+        public static void SprawdzCeny(List<Produkt> produkty)
+        {
+            foreach (var produkt in produkty)
+            {
+                if (produkt.Cena < 0)
+                {
+                    Console.WriteLine($"Produkt {produkt.Nazwa} ma niepoprawną cenę: {produkt.Cena}");
+                }
+            }
+        }
+
 
         public virtual string Status =>
             Ilosc == 0 ? "Brak" :

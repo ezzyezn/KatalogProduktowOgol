@@ -8,7 +8,11 @@ namespace KatalogProduktow
     {
         public override double Wartosc_magazynowa => 0d;
 
-        public override int Ilosc => 0;
+        public override int Ilosc
+        {
+            get => 0;
+            set { }
+        }
 
         public override string ToString() => Opis();
 

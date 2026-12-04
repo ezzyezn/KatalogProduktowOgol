@@ -94,7 +94,7 @@
                         <TextBox x:Name="ProducentTextBox" Grid.Column="1" Text="{Binding Kolor}"/>
                     </Grid>
                     <!--Wartosci do odczytu-->
-                    <TextBlock Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding WartoscMagazynu , StringFormat=Wartość magazynu: {0:F2}zł}"
+                    <TextBlock Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Wartosc_magazynowa , StringFormat=Wartość magazynu: {0:F2}zł}"
                                FontSize="14" Margin="0,5,0,0"/>
                     <TextBlock Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding OpisProduktu}" Margin="0,5,0,0"/>
                 </Grid>
