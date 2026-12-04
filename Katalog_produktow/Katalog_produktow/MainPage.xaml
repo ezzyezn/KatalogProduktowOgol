@@ -78,7 +78,9 @@
                 Clicked="AddProdukt"
                 />
             <CollectionView 
-            x:Name="ProductsCollection" SelectionMode="Single">
+                    x:Name="ProductsCollection"
+                    ItemsSource="{Binding widoczneProdukty}"
+                    SelectionMode="Single">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid
