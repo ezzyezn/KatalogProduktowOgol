@@ -20,6 +20,7 @@
                 Placeholder="Nazwa produktu"
                 Background="WhiteSmoke"
                 WidthRequest="300"
+                TextChanged="WyszukEntry_TextChanged"
                 />
             <Button
                 x:Name="szukanieProduktow"
@@ -77,10 +78,13 @@
                 BackgroundColor="Salmon"
                 Clicked="AddProdukt"
                 />
-            <CollectionView 
+            <CollectionView
                     x:Name="ProductsCollection"
                     ItemsSource="{Binding widoczneProdukty}"
                     SelectionMode="Single">
+                <CollectionView.EmptyView>
+                    <Label Text="Brak produktów do wyświetlenia." />
+                </CollectionView.EmptyView>
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid

@@ -12,24 +12,17 @@ public partial class MainPage : ContentPage
 
     public MainPage()
     {
-        bazaProduktow = new List<Produkt>
-    {
-        new Produkt{Nazwa = "Apple", Cena = 05.0, Kategoria = "Food", Ilosc = 9},
-        new Produkt{Nazwa = "Banana", Cena = 10.0, Kategoria = "Food", Ilosc = 13},
-        new Produkt{Nazwa = "Laptop", Cena = 250.0, Kategoria = "Tech", Ilosc = 4},
-        new Produkt{Nazwa = "Bricks", Cena = 25.0, Kategoria = "Building", Ilosc = 200},
-
-        new Podzespol{Nazwa = "Telephone", Cena = 4500.0, Kategoria = "Tech", Ilosc = 50, Producent = "Samsung"},
-
-        new Usluga{Nazwa = "Jerking OFF", Cena = 00.0}
-        };
-
         InitializeComponent();
 
         Odswiez();
         BindingContext = this;
 
-        //nameSearchBar.Text = Preferences.Default.Get("ostatnieWyszukiwanie", string.Empty);
+        wyszukEntry.Text = Preferences.Default.Get("ostatnieWyszukiwanie", string.Empty);
+    }
+    private void WyszukEntry_TextChanged(object? sender, TextChangedEventArgs e)
+    {
+        Preferences.Default.Set("ostatnieWyszukiwanie", wyszukEntry.Text ?? string.Empty);
+        Odswiez();
     }
 
     protected async override void OnAppearing()
@@ -61,38 +54,73 @@ public partial class MainPage : ContentPage
         }
 
     }
-    private void AddProdukt(object? sender, EventArgs e)
+    private async void AddProdukt(object? sender, EventArgs e)
     {
-        //byte first_r = (byte)rand.Next(0, 255);
-        //byte second_r = (byte)rand.Next(0, 255);
-        //byte third_r = (byte)rand.Next(0, 255);
+        string nazwa = nazwaEntry.Text?.Trim() ?? string.Empty;
 
-        //Label.TextColor = Color.FromRgb(first_r, second_r, third_r);
+        if (!double.TryParse(cenaEntry.Text, out double cena))
+        {
+            await DisplayAlertAsync("Błąd", "Podaj prawidłową cenę.", "OK");
+            return;
+        }
 
-        string Nazwa = nazwaEntry.Text;
-        double Cena = Convert.ToDouble(cenaEntry.Text);
-        string? Kategoria = kategoriePicker.SelectedItem.ToString();
+        string? kategoria = kategoriePicker.SelectedItem?.ToString();
+
+        string? blad = Produkt.WalidujDane(
+            nazwa,
+            cena,
+            0,
+            kategoria);
+
+        if (blad != null)
+        {
+            await DisplayAlertAsync("Błąd", blad, "OK");
+            return;
+        }
 
         Produkt nowyProdukt = new Produkt
         {
-            Nazwa = Nazwa,
-            Cena = Cena,
-            Kategoria = Kategoria,
+            Nazwa = nazwa,
+            Cena = cena,
+            Kategoria = kategoria,
             Ilosc = 0
         };
+
         bazaProduktow.Add(nowyProdukt);
+
         Odswiez();
+
+        nazwaEntry.Text = string.Empty;
+        cenaEntry.Text = string.Empty;
+        kategoriePicker.SelectedItem = null;
     }
-    private void DeleteProduct(object? sender, EventArgs e)
+    private async void DeleteProduct(object? sender, EventArgs e)
     {
-        if (ProductsCollection.SelectedItem is Produkt wybranyProdukt)
+        if (ProductsCollection.SelectedItem is not Produkt wybranyProdukt)
         {
-            bazaProduktow.Remove(wybranyProdukt);
+            await DisplayAlertAsync("Informacja", "Najpierw wybierz produkt.", "OK");
+            return;
         }
+
+        bool odpowiedz = await DisplayAlertAsync(
+            "Potwierdzenie",
+            "Czy na pewno chcesz usunąć produkt?",
+            "Tak",
+            "Nie");
+
+        if (!odpowiedz)
+        {
+            return;
+        }
+
+        bazaProduktow.Remove(wybranyProdukt);
+        ProductsCollection.SelectedItem = null;
+
         Odswiez();
     }
     private void BSzukaj(object? sender, EventArgs e)
     {
+        Preferences.Default.Set("ostatnieWyszukiwanie", wyszukEntry.Text ?? string.Empty);
         Odswiez();
     }
 

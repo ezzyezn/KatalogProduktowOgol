@@ -103,6 +103,34 @@ namespace KatalogProduktow
 
         public string OpisProduktu => Opis();
 
+        public static string? WalidujDane(
+        string? nazwa,
+        double cena,
+        int ilosc,
+        string? kategoria)
+        {
+            if (string.IsNullOrWhiteSpace(nazwa))
+            {
+                return "Nazwa produktu nie może być pusta.";
+            }
+
+            if (cena < 0)
+            {
+                return "Cena nie może być ujemna.";
+            }
+
+            if (ilosc < 0)
+            {
+                return "Ilość nie może być ujemna.";
+            }
+
+            if (string.IsNullOrWhiteSpace(kategoria))
+            {
+                return "Wybierz kategorię produktu.";
+            }
+
+            return null;
+        }
         public event PropertyChangedEventHandler? PropertyChanged;
 
         protected void Zmiana(string nazwaWlasciwosci)

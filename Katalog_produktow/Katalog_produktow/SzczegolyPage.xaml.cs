@@ -38,28 +38,42 @@ public partial class SzczegolyPage : ContentPage, IQueryAttributable
     }
     private async void Zapisz_Clicked(object sender, EventArgs e)
     {
-        if (String.IsNullOrWhiteSpace(NazwaEntry.Text))
-        {
-            await DisplayAlertAsync("Błąd","Nieprawidłowa nazwa","OK");
-            return;
-        }
-        if (!double.TryParse(CenaEntry.Text, out double cena) || cena < 0)
-        {
-            await DisplayAlertAsync("Błąd", "Nieprawidłowa cena", "OK");
-            return;
-        }
-        if (!int.TryParse(IloscEntry.Text, out int ilosc) || ilosc < 0)
-        {
-            await DisplayAlertAsync("Błąd", "Nieprawidłowa ilosc", "OK");
-            return;
-        }
-        if(produkt is null)
+        if (produkt is null || baza is null)
         {
             return;
         }
-        produkt.Nazwa = NazwaEntry.Text;
+
+        if (!double.TryParse(CenaEntry.Text, out double cena))
+        {
+            await DisplayAlertAsync("Błąd", "Podaj prawidłową cenę.", "OK");
+            return;
+        }
+
+        if (!int.TryParse(IloscEntry.Text, out int ilosc))
+        {
+            await DisplayAlertAsync("Błąd", "Podaj prawidłową ilość.", "OK");
+            return;
+        }
+
+        string? blad = Produkt.WalidujDane(
+            NazwaEntry.Text,
+            cena,
+            ilosc,
+            produkt.Kategoria);
+
+        if (blad != null)
+        {
+            await DisplayAlertAsync("Błąd", blad, "OK");
+            return;
+        }
+
+        produkt.Nazwa = NazwaEntry.Text.Trim();
         produkt.Cena = cena;
         produkt.Ilosc = ilosc;
+        produkt.Dostepnosc = DostepnoscSwitch.IsToggled;
+
+        await MagazynPlikowy.ZapiszAsync(baza);
+
         await Shell.Current.GoToAsync("..");
     }
     private async void Usun_Clicked(object sender, EventArgs e)
@@ -72,6 +86,7 @@ public partial class SzczegolyPage : ContentPage, IQueryAttributable
         if (produkt is not null && baza is not null)
         {
             baza.Remove(produkt);
+            await MagazynPlikowy.ZapiszAsync(baza);
         }
 
         await Shell.Current.GoToAsync("..");
