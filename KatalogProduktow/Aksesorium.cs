@@ -23,7 +23,7 @@ namespace KatalogProduktow
         public override string ToString() => Opis();
         public override string Opis()
         {
-            return $"Nazwa: {Nazwa}, Cena {Cena}, Kolor: {Kolor}, Kategoria: {Kategoria}," +
+            return $"Nazwa: {Nazwa}, Cena: {Cena}, Kolor: {Kolor}, Kategoria: {Kategoria}," +
                 $"Ilość: {Ilosc}, Wartość magazynowa: {Wartosc_magazynowa}";
         }
     }

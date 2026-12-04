@@ -45,22 +45,61 @@ namespace WpfKatalog
         }
         private void NowyProduktButton_Click(object sender, RoutedEventArgs e)
         {
-            string rodzaj = "Produkt"; //tymczasowo jest Produkt
-
             string nazwa = NowyNazwaTextBox.Text;
-            double cena = double.Parse(NowyCenaTextBox.Text);
-            int ilosc = int.Parse(NowyIloscTextBox.Text);
+
+            if (!double.TryParse(NowyCenaTextBox.Text, out double cena) || cena <= 0)
+            {
+                MessageBox.Show("Cena musi być liczbą dodatnią.", "Błąd",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (!int.TryParse(NowyIloscTextBox.Text, out int ilosc) || ilosc < 0)
+            {
+                MessageBox.Show("Ilość musi być liczbą nieujemną.", "Błąd",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (NowyKategoriaComboBox.SelectedItem == null)
+            {
+                MessageBox.Show("Proszę wybrać kategorię.", "Błąd",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             string kategoria = (NowyKategoriaComboBox.SelectedItem as ComboBoxItem).Content as string ?? "";
 
-            produkty.Add(new Produkt { Nazwa = nazwa, Cena = cena, Ilosc = ilosc ,Kategoria = kategoria });
+            if (NowyRodzajRadioButtonAkcesorium.IsChecked ?? false)
+                produkty.Add(new Aksesorium { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
+
+            else if (NowyRodzajRadioButtonPodzespol.IsChecked ?? false)
+                produkty.Add(new Podzespol { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
+
+            else if (NowyRodzajRadioButtonUsluga.IsChecked ?? false)
+                produkty.Add(new Usluga { Nazwa = nazwa, Cena = cena, Kategoria = kategoria });
+
+            else
+                produkty.Add(new Produkt { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
+
             LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
             WartoscProduktowTextBlock.Text = Magazyn.Wartosc_magazynowa(produkty).ToString("F2") + " zł";
-
         }
 
         private void NowyRodzajRadioButtonProdukt_Checked(object sender, RoutedEventArgs e)
         {
+            NowyKolorPanel.Visibility = Visibility.Collapsed;
+            NowyProducentPanel.Visibility = Visibility.Collapsed;
 
+            if (NowyRodzajRadioButtonPodzespol.IsChecked ?? false)
+            {
+                NowyProducentPanel.Visibility = Visibility.Visible;
+            }
+
+            if (NowyRodzajRadioButtonAkcesorium.IsChecked ?? false)
+            {
+                NowyKolorPanel.Visibility = Visibility.Visible;
+            }
         }
     }
 }

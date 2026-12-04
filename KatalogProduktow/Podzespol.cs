@@ -26,7 +26,7 @@ namespace KatalogProduktow
         }
         public override string Opis()
         {   //zwraca to samo co i produkt, tylko ze dodaje jeszcze producenta
-            return $"Producent: {Producent}, Nazwa: {Nazwa}, Cena {Cena}, Kategoria: {Kategoria}," +
+            return $"Producent: {Producent}, Nazwa: {Nazwa}, Cena: {Cena}, Kategoria: {Kategoria}, " +
                 $"Ilość: {Ilosc}, Wartość magazynowa: {Wartosc_magazynowa}";
         }
 
